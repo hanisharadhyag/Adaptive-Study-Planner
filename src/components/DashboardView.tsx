@@ -81,18 +81,28 @@ export function DashboardView({
     return 'bg-emerald-500';
   };
 
+  const completedSessionsCount = schedule.filter((s) => s.completed).length;
+
   const sortedTopics = [...activeTopics].sort((a, b) => a.mastery - b.mastery);
 
   return (
     <div className="space-y-6">
-      {/* Main Landing Header */}
-      <div>
-        <h2 className="font-display text-xl font-bold tracking-tight text-slate-900">
-          Smart Study Planner — Organize Subjects, Goals &amp; Sessions
-        </h2>
-        <p className="text-sm text-slate-500 mt-1">
-          Track topic readiness, focus on weak concepts first, and stay on top of your weekly study goals.
-        </p>
+      {/* Main Landing & Study Progress Banner */}
+      <div className="bg-white border border-slate-200 rounded-xl p-5 flex flex-wrap items-center justify-between gap-4">
+        <div>
+          <h2 className="font-display text-xl font-bold tracking-tight text-slate-900">
+            Smart Study Planner — Organize Subjects, Goals &amp; Sessions
+          </h2>
+          <p className="text-sm text-slate-500 mt-1">
+            Track topic readiness, focus on weak concepts first, and stay on top of your weekly study goals.
+          </p>
+        </div>
+        <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg bg-indigo-50 text-indigo-700 text-xs font-medium shrink-0">
+          <CheckCircle2 className="w-4 h-4" aria-hidden="true" />
+          <span className="font-mono tabular-nums">
+            {completedSessionsCount} / {schedule.length} sessions completed
+          </span>
+        </div>
       </div>
 
       {/* KPI Summary Strip */}
