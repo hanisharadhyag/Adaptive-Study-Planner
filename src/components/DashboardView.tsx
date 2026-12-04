@@ -85,6 +85,16 @@ export function DashboardView({
 
   return (
     <div className="space-y-6">
+      {/* Main Landing Header */}
+      <div>
+        <h2 className="font-display text-xl font-bold tracking-tight text-slate-900">
+          Smart Study Planner — Organize Subjects, Goals &amp; Sessions
+        </h2>
+        <p className="text-sm text-slate-500 mt-1">
+          Track topic readiness, focus on weak concepts first, and stay on top of your weekly study goals.
+        </p>
+      </div>
+
       {/* KPI Summary Strip */}
       <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
         <div className="bg-white border border-slate-200 rounded-xl p-5">
